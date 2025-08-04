@@ -1,0 +1,137 @@
+{% schema %}
+{
+  "name": "faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Info Title",
+      "default": "Product Information"
+    },
+    {
+      "type": "text",
+      "id": "warranty_title",
+      "label": "Warranty & Support Title",
+      "default": "Warranty & Support"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_faq",
+      "name": "Product FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    },
+    {
+      "type": "warranty_faq",
+      "name": "Warranty FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic FAQ Section",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}
+
+<section class="faq-sec">
+  <div class="container">
+    <div class="row">
+
+      <!-- Product FAQs -->
+      <div class="col-md-6">
+        <div class="title side-line">
+          <h3>{{ section.settings.product_title }}</h3>
+        </div>
+        <div class="accordion" id="productAccordion">
+          {% assign product_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'product_faq' %}
+              {% assign product_index = product_index | plus: 1 %}
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingProduct{{ product_index }}">
+                  <button class="accordion-button {% unless product_index == 1 %}collapsed{% endunless %}"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseProduct{{ product_index }}"
+                          aria-expanded="{% if product_index == 1 %}true{% else %}false{% endif %}"
+                          aria-controls="collapseProduct{{ product_index }}">
+                    {{ block.settings.question }}
+                  </button>
+                </h2>
+                <div id="collapseProduct{{ product_index }}"
+                     class="accordion-collapse collapse {% if product_index == 1 %}show{% endif %}"
+                     aria-labelledby="headingProduct{{ product_index }}"
+                     data-bs-parent="#productAccordion">
+                  <div class="accordion-body">
+                    {{ block.settings.answer }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Warranty FAQs -->
+      <div class="col-md-6">
+        <div class="title side-line">
+          <h3>{{ section.settings.warranty_title }}</h3>
+        </div>
+        <div class="accordion" id="warrantyAccordion">
+          {% assign warranty_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'warranty_faq' %}
+              {% assign warranty_index = warranty_index | plus: 1 %}
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingWarranty{{ warranty_index }}">
+                  <button class="accordion-button {% unless warranty_index == 1 %}collapsed{% endunless %}"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseWarranty{{ warranty_index }}"
+                          aria-expanded="{% if warranty_index == 1 %}true{% else %}false{% endif %}"
+                          aria-controls="collapseWarranty{{ warranty_index }}">
+                    {{ block.settings.question }}
+                  </button>
+                </h2>
+                <div id="collapseWarranty{{ warranty_index }}"
+                     class="accordion-collapse collapse {% if warranty_index == 1 %}show{% endif %}"
+                     aria-labelledby="headingWarranty{{ warranty_index }}"
+                     data-bs-parent="#warrantyAccordion">
+                  <div class="accordion-body">
+                    {{ block.settings.answer }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

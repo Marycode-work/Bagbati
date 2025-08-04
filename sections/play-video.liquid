@@ -1,0 +1,36 @@
+{% schema %}
+{
+  "name": "Video Thumbnail",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Video Thumbnail Image"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Thumbnail"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="play-video">
+  <div class="video-play">
+    <img
+      src="{{ section.settings.image | image_url }}"
+      alt="video thumbnail">
+
+    {% if section.settings.video_url != blank %}
+      <a href="{{ section.settings.video_url }}" class="play-video-icon">
+        <i class="bi bi-play-circle"></i>
+      </a>
+    {% endif %}
+  </div>
+</section>

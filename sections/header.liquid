@@ -1,0 +1,257 @@
+<header>
+  <!-- Top Header -->
+  <div class="top-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <ul>
+            {% if section.settings.email %}
+              <li>
+                <a href="mailto:{{ section.settings.email }}">
+                  <i class="bi bi-envelope"></i> {{ section.settings.email }}
+                </a>
+              </li>
+            {% endif %}
+            {% if section.settings.phone %}
+              <li>
+                <a href="tel:{{ section.settings.phone | remove: ' ' }}">
+                  <i class="bi bi-telephone"></i> {{ section.settings.phone }}
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+        <div class="col-md-6 text-end">
+          <div class="btn-all">
+            <a href=" /account/login">Login</a>
+            <a href="/account/register">Signup</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <div class="main-header">
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="{{ routes.root_url }}">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | image_url }}" alt="Logo" class="logo-img">
+          {% else %}
+            {{ shop.name }}
+          {% endif %}
+        </a>
+
+        <!-- Mobile toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"><i class="bi bi-list" style="font-size: 1.5rem;"></i></span>
+        </button>
+
+        <!-- Nav links -->
+        <div class="collapse navbar-collapse justify-content custom-nav" id="navbarNav">
+          <ul class="navbar-nav me-3 align-items-center">
+            {% for link in linklists[section.settings.menu].links %}
+  {% if link.links != blank %}
+    <li class="nav-item dropdown">
+      <a class="nav-link {% if link.url == request.path or request.path contains link.url %}active{% endif %}" href="{{ link.url }}">
+        {{ link.title }}
+      </a>
+      <ul class="dropdown-menu" aria-labelledby="menu{{ forloop.index }}">
+        {% for childlink in link.links %}
+          <li><a class="dropdown-item" href="{{ childlink.url }}">{{ childlink.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </li>
+  {% else %}
+    <li class="nav-item">
+      <a class="nav-link
+        {% if link.url == '/' and request.path == '/' %}
+          active
+        {% elsif link.url != '/' and request.path contains link.url %}
+          active
+        {% endif %}
+      " href="{{ link.url }}">{{ link.title }}</a>
+    </li>
+  {% endif %}
+{% endfor %}
+          </ul>
+        </div>
+
+        <!-- Icons -->
+        <div class="d-flex align-items-end all-icon">
+         <!-- <a href="/pages/wishlist" class="text-dark me-3"><i class="bi bi-heart"></i></a>-->
+          <a href="{{ routes.cart_url }}" class="text-dark me-3" id="cart-icon-bubble"><i class="bi bi-cart"></i>
+          {% if cart == empty %}
+          <span>{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+        {% else %}
+          <span>{{ 'bi bi-cart' | inline_asset_content }}</span>
+        {% endif %}
+        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        {%- if cart != empty -%}
+          <div class="cart-count-bubble">
+            {%- if cart.item_count < 100 -%}
+              <span aria-hidden="true">{{ cart.item_count }}</span>
+            {%- endif -%}
+            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+          
+          
+          </a>
+
+<a href="javascript:void(0);" class="text-dark me-3" id="search-toggle">
+  <i class="bi bi-search"></i>
+</a>
+<div id="search-form-wrapper" class="d-none position-absolute top-100 end-0 mt-2 p-3 bg-white shadow-lg " style="z-index: 1050;">
+  <!-- Search Form -->
+  <form id="predictive-search-form" role="search" class="d-flex mb-2">
+    <input type="search"
+           name="q"
+           id="search-input"
+           placeholder="Search products..."
+           class="form-control rounded-start"
+           aria-label="Search"
+           autocomplete="off">
+    <button type="submit" class="btn btn-dark rounded-end">
+      <i class="bi bi-search"></i>
+    </button>
+  </form>
+
+  <!-- Predictive Results -->
+  <div id="predictive-results"></div>
+</div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.getElementById('search-toggle');
+    const wrapper = document.getElementById('search-form-wrapper');
+    const form = document.getElementById('predictive-search-form');
+    const input = document.getElementById('search-input');
+    const resultsBox = document.getElementById('predictive-results');
+
+    // Toggle the search form dropdown
+    toggle.addEventListener('click', () => {
+      wrapper.classList.toggle('d-none');
+      input.focus();
+    });
+
+    // Close on outside click
+    document.addEventListener('click', function (e) {
+      if (!wrapper.contains(e.target) && !toggle.contains(e.target)) {
+        wrapper.classList.add('d-none');
+      }
+    });
+
+    // Predictive Search on Input
+    input.addEventListener('input', function () {
+      const query = input.value.trim();
+      if (!query) {
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      fetch(`/search/suggest.json?q=${encodeURIComponent(query)}&resources[type]=product`)
+        .then(res => res.json())
+        .then(data => {
+          const products = data.resources.results.products;
+          if (products.length > 0) {
+            resultsBox.innerHTML = products.map(product => `
+              <a href="${product.url}" class="d-block text-dark mb-2">
+                <strong>${product.title}</strong><br>
+                <small>${product.price}</small>
+              </a>
+            `).join('');
+          } else {
+            resultsBox.innerHTML = '<div class="text-muted">No products found</div>';
+          }
+        });
+    });
+
+    // Form submit logic
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const query = input.value.trim();
+      if (!query) return;
+
+      fetch(`/search/suggest.json?q=${encodeURIComponent(query)}&resources[type]=product`)
+        .then(res => res.json())
+        .then(data => {
+          const products = data.resources.results.products;
+          if (products.length === 1) {
+            // Direct redirect
+            window.location.href = products[0].url;
+          } else {
+            // Go to search page
+            window.location.href = `/search?q=${encodeURIComponent(query)}`;
+          }
+        });
+    });
+  });
+
+
+  function checkScrollableResults() {
+  const container = document.getElementById('predictive-results');
+
+  if (!container) return;
+
+  // Wait until results are inserted
+  setTimeout(() => {
+    const contentHeight = container.scrollHeight;
+    const containerHeight = container.clientHeight;
+
+    if (contentHeight > 200) {
+      container.style.maxHeight = '200px';
+      container.style.overflowY = 'auto';
+    } else {
+      container.style.maxHeight = 'auto';
+      container.style.overflowY = 'visible';
+    }
+  }, 50); // slight delay to let content load
+}
+</script>
+<!-- Settings schema -->
+{% schema %}
+{
+  "name": "Custom Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "hello@bagbati.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+1 (702) 348-9291"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}
+
+
+

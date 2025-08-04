@@ -1,0 +1,134 @@
+{% assign product = product | default: product %}
+<section class="product-page container my-5">
+  <div class="row">
+    <!-- Image Gallery -->
+    <div class="col-md-6">
+      <div class="product-gallery slider-for">
+        {% for image in product.images %}
+          <div>
+            <img src="{{ image | img_url: '800x' }}" alt="{{ image.alt | escape }}" class="img-fluid" />
+          </div>
+        {% endfor %}
+      </div>
+      <div class="product-gallery-thumbs slider-nav mt-3">
+        {% for image in product.images %}
+          <div>
+            <img src="{{ image | img_url: '100x100_crop_center' }}" alt="{{ image.alt | escape }}" class="img-thumbnail" />
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="col-md-6">
+      <h1 class="product-title">{{ product.title }}</h1>
+      <div class="star-rating">
+                  
+                    <i class="bi bi-star-fill"></i>
+                  
+                    <i class="bi bi-star-fill"></i>
+                  
+                    <i class="bi bi-star-fill"></i>
+                  
+                    <i class="bi bi-star-fill"></i>
+                  
+                  <span>12 rating</span>
+                </div>
+      <div class="product-price mb-3">
+        <span class="h4">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span class="text-muted text-decoration-line-through">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+
+      {% if product.variants.size > 1 %}
+        <label for="variant-selector">Choose a variant:</label>
+        <select id="variant-selector" name="id" class="form-control mb-3">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}">{{ variant.title }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      {% endif %}
+
+      <!-- Quantity Selector -->
+      <div class="quantity-box d-flex align-items-center mb-3">
+        <button type="button" class="qty-btn qty-minus">−</button>
+        <input type="number" name="quantity" value="1" min="1" class="form-control text-center mx-2" style="width: 70px;">
+        <button type="button" class="qty-btn qty-plus">+</button>
+      </div>
+
+
+
+      <!-- Description -->
+      <div class="product-description mt-4">
+        {{ product.description }}
+      </div>
+
+            <!-- Add to Cart -->
+   <form method="post" action="/cart/add" id="product-form">
+  <input type="hidden" name="id" value="{{ product.variants.first.id }}" id="product-variant-id">
+  <input type="hidden" name="quantity" value="1" id="product-quantity">
+
+  <div class="d-flex gap-2 flex-wrap">
+    <button type="submit" class="btn theme-btn btn-lg">Add to Cart</button>
+    <button type="button" class="btn theme-btn1 btn-lg" id="buy-now-btn">Buy Now</button>
+  </div>
+</form>
+    </div>
+
+
+    <div class="col-md-12">
+ <div class="product-tabs mt-5">
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-description">Description</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-additional">Additional Info</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-reviews">Reviews</a></li>
+        </ul>
+
+        <div class="tab-content border p-3 mt-2">
+          <div id="tab-description" class="tab-pane fade show active">
+            {{ product.description }}
+          </div>
+          <div id="tab-additional" class="tab-pane fade">
+            {{ section.settings.additional_info }}
+          </div>
+          <div id="tab-reviews" class="tab-pane fade">
+            {{ section.settings.reviews }}
+          </div>
+        </div>
+      </div>
+
+
+
+      
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Template",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "additional_info",
+      "label": "Additional Information",
+      "default": "<ul><li>Material: Cotton</li><li>Care: Machine wash</li><li>Warranty: 1 year</li></ul>"
+    },
+    {
+      "type": "richtext",
+      "id": "reviews",
+      "label": "Reviews",
+      "default": "<p>No reviews yet. Be the first to review this product.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Page with Tabs"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+<section class="insta-sec">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="title both-line">
+        <h3>{{ section.settings.heading }}</h3>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <ul>
+        {% for block in section.blocks %}
+          <li>
+            <a href="#">
+              <img src="{{ block.settings.image | image_url }}" alt="Instagram Image">
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram Gallery",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "#Instagram"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Instagram Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Instagram Gallery",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

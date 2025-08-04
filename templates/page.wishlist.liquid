@@ -1,0 +1,38 @@
+{% layout none %}
+{% assign wishlist = '' %}
+<div class="wishlist-wrapper container py-5">
+  <h2>Your Wishlist</h2>
+  <div id="wishlist-products" class="row"></div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const container = document.getElementById('wishlist-products');
+    const wishlist = JSON.parse(localStorage.getItem('my-wishlist')) || [];
+
+    if (wishlist.length === 0) {
+      container.innerHTML = "<p>No items in wishlist.</p>";
+      return;
+    }
+
+    Promise.all(wishlist.map(handle =>
+      fetch(`/products/${handle}.js`).then(res => res.json())
+    )).then(products => {
+      container.innerHTML = '';
+      products.forEach(product => {
+        container.innerHTML += `
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <img src="${product.featured_image}" class="card-img-top" alt="${product.title}">
+              <div class="card-body">
+                <h5 class="card-title">${product.title}</h5>
+                <p class="card-text">${(product.price / 100).toFixed(2)} {{ shop.currency }}</p>
+                <a href="/products/${product.handle}" class="btn btn-primary">View Product</a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    });
+  });
+</script>

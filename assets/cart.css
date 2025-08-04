@@ -1,0 +1,117 @@
+/* ===== Scoped Cart Page Styling for Bootstrap-based Custom Theme ===== */
+.template-cart .cart__contents {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  margin-top: 2rem;
+}
+
+.template-cart .cart-items {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.template-cart .cart-items th,
+.template-cart .cart-items td {
+  padding: 1rem;
+  border-bottom: 1px solid #eaeaea;
+  font-size: 14px;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.template-cart .cart-item__media {
+  max-width: 120px;
+}
+
+.template-cart .cart-item__image {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.template-cart .cart-item__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.template-cart .cart-item__details {
+  color: #666;
+  font-size: 14px;
+}
+
+.template-cart .cart-item__price-wrapper .price {
+  font-weight: bold;
+  color: #111;
+}
+
+.template-cart .quantity-popover-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.template-cart .quantity__button {
+  background: #f8f9fa;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: #333;
+}
+
+.template-cart .quantity__input {
+  width: 60px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  height: 38px;
+}
+
+.template-cart .button--tertiary {
+  background: transparent;
+  border: none;
+  color: #dc3545;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.template-cart .cart__checkout-button {
+  background-color: #000;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  margin-top: 1.5rem;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.template-cart .cart__checkout-button:hover {
+  background-color: #333;
+}
+
+.template-cart .cart__warnings {
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: #f8f8f8;
+  border-radius: 10px;
+  margin-top: 3rem;
+}
+
+.template-cart .cart__empty-text {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.template-cart .cart__login-paragraph a {
+  color: #000;
+  font-weight: 500;
+  text-decoration: underline;
+}

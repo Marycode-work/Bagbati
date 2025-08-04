@@ -1,0 +1,75 @@
+<section class="catagory-sec">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="title side-line">
+          <h3>{{ section.settings.heading }}</h3>
+        </div>
+        <div class="card-slider">
+          {% for block in section.blocks %}
+            <div>
+              <div class="card">
+                <figure class="effect-oscar">
+                  <img 
+                    src="{{ block.settings.image | image_url }}" 
+                    srcset="{{ block.settings.image | image_url: width: 600 }} 2x, {{ block.settings.image | image_url: width: 900 }} 3x" 
+                    alt="{{ block.settings.title | escape }}"
+                  >
+                  <figcaption>
+                    <h2>{{ block.settings.title }}</h2>
+                    <a href="{{ block.settings.link }}" class="theme-btn">Explore now</a>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Shop By Category"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Handbags"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Category Slider",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,148 @@
+{% schema %}
+{
+  "name": "About & Why Us",
+  "tag": "section",
+  "class": "equalrw-sec",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "About Image"
+    },
+    {
+      "type": "text",
+      "id": "about_title",
+      "label": "About Title",
+      "default": "About us"
+    },
+    {
+      "type": "textarea",
+      "id": "about_text_1",
+      "label": "About Paragraph 1"
+    },
+    {
+      "type": "textarea",
+      "id": "about_text_2",
+      "label": "About Paragraph 2"
+    },
+    {
+      "type": "url",
+      "id": "about_btn_link",
+      "label": "About Button Link"
+    },
+    {
+      "type": "text",
+      "id": "about_btn_text",
+      "label": "About Button Text",
+      "default": "Explore Now"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Why Choose Us Image"
+    },
+    {
+      "type": "text",
+      "id": "why_title",
+      "label": "Why Title",
+      "default": "Why Choose Us"
+    },
+    {
+      "type": "textarea",
+      "id": "why_text",
+      "label": "Why Description"
+    },
+    {
+      "type": "url",
+      "id": "why_btn_link",
+      "label": "Why Button Link"
+    },
+    {
+      "type": "text",
+      "id": "why_btn_text",
+      "label": "Why Button Text",
+      "default": "Explore Now"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "About & Why Us",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="equalrw-sec">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6 p-0 ">
+        {% if section.settings.image_1 != blank %}
+          <img src="{{ section.settings.image_1 | image_url: width: 800 }}" alt="about image" class="img-full">
+        {% endif %}
+      </div>
+      <div class="col-md-6 p-0">
+        <div class="mid-cont">
+          <div class="title side-line">
+            <h3>{{ section.settings.about_title }}</h3>
+          </div>
+          <p>{{ section.settings.about_text_1 }}</p>
+          <p>{{ section.settings.about_text_2 }}</p>
+          {% if section.settings.about_btn_link != blank %}
+            <a href="{{ section.settings.about_btn_link }}" class="theme-btn">{{ section.settings.about_btn_text }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 p-0 order-2 order-md-1">
+        <div class="mid-cont">
+          <div class="title side-line">
+            <h3>{{ section.settings.why_title }}</h3>
+          </div>
+          <p>{{ section.settings.why_text }}</p>
+          <ul>
+            {% for block in section.blocks %}
+              {% if block.type == 'feature' %}
+                <li>
+                  {% if block.settings.icon %}
+                    <img src="{{ block.settings.icon | image_url: width: 50 }}" alt="icon">
+                  {% endif %}
+                  {{ block.settings.text }}
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+          {% if section.settings.why_btn_link != blank %}
+            <a href="{{ section.settings.why_btn_link }}" class="theme-btn">{{ section.settings.why_btn_text }}</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-md-6 p-0 order-1 order-md-2">
+        {% if section.settings.image_2 != blank %}
+          <img src="{{ section.settings.image_2 | image_url: width: 800 }}" alt="why us image" class="img-full">
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

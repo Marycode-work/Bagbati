@@ -1,0 +1,149 @@
+<section class="equalrw-sec sub-page">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6 p-0">
+        <img src="{{ section.settings.image_1 | image_url }}" alt="Our Story Image" class="img-full">
+      </div>
+      <div class="col-md-6 p-0">
+        <div class="mid-cont">
+          <div class="title side-line">
+            <h3>{{ section.settings.heading_1 }}</h3>
+          </div>
+          <p>{{ section.settings.text_1 }}</p>
+          <a href="{{ section.settings.button_url_1 }}" class="theme-btn">{{ section.settings.button_label_1 }}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 p-0 order-md-1 order-2">
+        <div class="mid-cont">
+          <div class="title side-line">
+            <h3>{{ section.settings.heading_2 }}</h3>
+          </div>
+          <p>{{ section.settings.text_2 }}</p>
+          <a href="{{ section.settings.button_url_2 }}" class="theme-btn">{{ section.settings.button_label_2 }}</a>
+        </div>
+      </div>
+      <div class="col-md-6 p-0 order-md-2 order-1">
+        <img src="{{ section.settings.image_2 | image_url }}" alt="Join Our Journey Image" class="img-full">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="title both-line">
+          <h3>{{ section.settings.steps_heading }}</h3>
+        </div>
+      </div>
+
+      {% for block in section.blocks %}
+        <div class="col-md-3 col-sm-6">
+          <div class="abt-ic">
+            <img src="{{ block.settings.icon | image_url }}" alt="Step Icon">
+            <p>{{ block.settings.label }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Us Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Left Image - Our Story"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Heading - Our Story",
+      "default": "Our Story"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text - Our Story",
+      "default": "Founded in 2010, our brand emerged from a passion for crafting high-quality bags that blend functionality with timeless design."
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "Button Label - Our Story",
+      "default": "Explore Now"
+    },
+    {
+      "type": "url",
+      "id": "button_url_1",
+      "label": "Button URL - Our Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Right Image - Join Our Journey"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Heading - Join Our Journey",
+      "default": "Join Our Journey"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text - Join Our Journey",
+      "default": "Every bag is meticulously crafted using premium materials, ensuring longevity and resilience."
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Button Label - Join Our Journey",
+      "default": "Explore Now"
+    },
+    {
+      "type": "url",
+      "id": "button_url_2",
+      "label": "Button URL - Join Our Journey"
+    },
+    {
+      "type": "text",
+      "id": "steps_heading",
+      "label": "Steps Heading",
+      "default": "Steps we follow"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Step Icon"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Step Label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "About Us Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

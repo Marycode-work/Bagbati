@@ -1,0 +1,189 @@
+<section class="insta-sec">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="title both-line">
+        <h3>{{ section.settings.heading }}</h3>
+      </div>
+    </div>
+    <div class="col-md-12">
+      <ul>
+        {% for block in section.blocks %}
+          <li>
+            <a href="#">
+              <img src="{{ block.settings.image | image_url }}" alt="Instagram Image">
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <!-- Logo & About -->
+      <div class="col-md-5">
+        <div class="logodiv">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | image_url }}" alt="Footer Logo" class="footer-logo">
+          {% endif %}
+          <p>{{ section.settings.description }}</p>
+        </div>
+      </div>
+
+      <!-- Information Menu -->
+      <div class="col-md-2 col-sm-6">
+        <div class="title side-line">
+          <h3>Information</h3>
+        </div>
+        <ul class="catamenu">
+          {% for link in linklists[section.settings.menu_info].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Policies Menu -->
+      <div class="col-md-2 col-sm-6">
+        <div class="title side-line">
+          <h3>Policies</h3>
+        </div>
+        <ul class="catamenu">
+          {% for link in linklists[section.settings.menu_policies].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Newsletter & Social Links -->
+      <div class="col-md-3">
+        <div class="title side-line">
+          <h3>Newsletter</h3>
+        </div>
+        <div class="newsltr">
+          {% form 'customer' %}
+            <input
+              type="email"
+              name="contact[email]"
+              class="form-control"
+              placeholder="Enter your email"
+              required
+            >
+            <button class="theme-btn" type="submit">Subscribe</button>
+          {% endform %}
+        </div>
+
+        <ul class="social-links">
+          {% if section.settings.facebook_url != blank %}
+            <li><a href="{{ section.settings.facebook_url }}"><i class="bi bi-facebook"></i></a></li>
+          {% endif %}
+          {% if section.settings.instagram_url != blank %}
+            <li><a href="{{ section.settings.instagram_url }}"><i class="bi bi-instagram"></i></a></li>
+          {% endif %}
+          {% if section.settings.pinterest_url != blank %}
+            <li><a href="{{ section.settings.pinterest_url }}"><i class="bi bi-pinterest"></i></a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="btm-sec">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}, All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-end">
+          {% if section.settings.payment_icon != blank %}
+            <img src="{{ section.settings.payment_icon | image_url }}" alt="Payment Icons">
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer + Instagram",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Instagram Heading",
+      "default": "#Instagram"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Footer Description"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_info",
+      "label": "Information Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_policies",
+      "label": "Policies Menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon",
+      "label": "Payment Icons Image"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Instagram Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Instagram Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Footer with Instagram",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "image_block"
+        },
+        {
+          "type": "image_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

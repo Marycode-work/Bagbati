@@ -1,0 +1,183 @@
+{% schema %}
+{
+  "name": "Collection Filter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "category_heading",
+      "label": "Category Heading",
+      "default": "Shop by category"
+    },
+    {
+      "type": "text",
+      "id": "price_heading",
+      "label": "Price Heading",
+      "default": "Shop by Price"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Filter Section",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="collectin-sec">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 col-lg-3">
+        <div class="mar-t">
+        <div class="side-bar">
+          <div class="title side-line">
+            <h3>{{ section.settings.category_heading }}</h3>
+          </div>
+          {% for tag in collection.all_tags %}
+            <label class="checkbox-container">
+              <input type="checkbox" class="filter-tag" value="{{ tag | downcase }}">
+              <span class="checkmark"></span> {{ tag }}
+            </label>
+          {% endfor %}
+        </div>
+
+        <div class="side-bar">
+          <div class="title side-line">
+            <h3>{{ section.settings.price_heading }}</h3>
+          </div>
+          {% assign prices = "5-10,10-15,15-20,20-25,25-30" | split: "," %}
+          {% for range in prices %}
+            {% assign price = range | split: "-" %}
+            <label class="checkbox-container">
+              <input type="checkbox" class="price-filter" data-min="{{ price[0] }}" data-max="{{ price[1] }}">
+              <span class="checkmark"></span> ${{ price[0] }}.00 - ${{ price[1] }}.00
+            </label>
+          {% endfor %}
+        </div>
+
+        <button class="sm-btn apply-filters">Apply</button>
+        <button class="sm-btn clear-filters">Clear</button>
+      </div>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <div class="sort-bar mb-4 d-flex align-items-center gap-2">
+  <label for="sort-select" class="sort-label">Sort By:</label>
+  <select id="sort-select" class="sort-select">
+    <option value="default">Default</option>
+    <option value="price-low">Price: Low to High</option>
+    <option value="price-high">Price: High to Low</option>
+    <option value="az">A → Z</option>
+    <option value="za">Z → A</option>
+  </select>
+</div>
+        <div class="row" id="product-list">
+          {% for product in collection.products %}
+            <div class="col-lg-4 col-md-6 col-sm-6 product-item" data-tags="{{ product.tags | join: ',' | downcase }}" data-price="{{ product.price | divided_by: 100.0 }}">
+              <div class="coll-div">
+                {% if forloop.index == 3 %}
+      <div class="tag-dv">New arrival</div>
+    {% elsif forloop.index == 6 %}
+      <div class="tag-dv">Best Seller</div>
+    {% endif %}
+                 <ul>
+      <!-- Wishlist Icon -->
+     <!-- <li>
+        <a href="#" class="wishlist-btn" data-product-handle="{{ product.handle }}">
+          <i class="bi bi-heart"></i>
+        </a>
+      </li>-->
+
+      <!-- Quick View Icon -->
+      <li>
+        <a href="{{ product.url }}">
+          <i class="bi bi-eye"></i>
+        </a>
+      </li>
+
+      <!-- Add to Cart Icon -->
+<li>
+<a href="#" class="add-to-cart-and-go" data-variant-id="{{ product.variants.first.id }}">
+  <i class="bi bi-cart"></i>
+</a>
+</li>
+  
+    </ul>
+
+                <div class="pro-img">
+                  <a href="{{ product.url }}">
+                    <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+                  </a>
+                </div>
+                <h4><a href="{{ product.url }}">{{ product.title }}</a></h4>
+                <p>{{ product.price | money }}</p>
+         <a href="/cart/{{ product.variants.first.id }}:1?checkout" class="buy-btn">Buy Now</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  const applyBtn = document.querySelector('.apply-filters');
+  const clearBtn = document.querySelector('.clear-filters');
+  const sortSelect = document.getElementById('sort-select');
+
+  function filterAndSortProducts() {
+    const selectedTags = Array.from(document.querySelectorAll('.filter-tag:checked')).map(el => el.value);
+    const selectedPrices = Array.from(document.querySelectorAll('.price-filter:checked')).map(el => ({
+      min: parseFloat(el.dataset.min),
+      max: parseFloat(el.dataset.max)
+    }));
+
+    let products = Array.from(document.querySelectorAll('.product-item'));
+
+    products.forEach(product => {
+      const itemTags = product.dataset.tags ? product.dataset.tags.split(',') : [];
+      const itemPrice = parseFloat(product.dataset.price);
+
+      const tagMatch = selectedTags.length === 0 || selectedTags.some(tag => itemTags.includes(tag));
+      const priceMatch = selectedPrices.length === 0 || selectedPrices.some(range => itemPrice >= range.min && itemPrice <= range.max);
+
+      product.style.display = (tagMatch && priceMatch) ? 'block' : 'none';
+    });
+
+    sortProducts();
+  }
+
+  function sortProducts() {
+    const sortOption = sortSelect.value;
+    const container = document.getElementById('product-list');
+    const items = Array.from(container.querySelectorAll('.product-item')).filter(el => el.style.display !== 'none');
+
+    items.sort((a, b) => {
+      const priceA = parseFloat(a.dataset.price);
+      const priceB = parseFloat(b.dataset.price);
+      const titleA = a.dataset.title;
+      const titleB = b.dataset.title;
+
+      switch (sortOption) {
+        case 'price-low': return priceA - priceB;
+        case 'price-high': return priceB - priceA;
+        case 'az': return titleA.localeCompare(titleB);
+        case 'za': return titleB.localeCompare(titleA);
+        default: return 0;
+      }
+    });
+
+    items.forEach(item => container.appendChild(item));
+  }
+
+  applyBtn.addEventListener('click', filterAndSortProducts);
+  clearBtn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tag, .price-filter').forEach(el => el.checked = false);
+    document.querySelectorAll('.product-item').forEach(el => el.style.display = 'block');
+    sortProducts();
+  });
+
+  sortSelect.addEventListener('change', sortProducts);
+});
+</script>

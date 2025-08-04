@@ -1,0 +1,110 @@
+<section class="collection-sec">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="title both-line">
+          <h3>{{ section.settings.heading }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      {% assign collection = collections[section.settings.selected_collection] %}
+
+      {% if collection and collection.products.size > 0 %}
+        {% for product in collection.products limit: 8 %}
+        <div class="col-md-3 col-sm-6">
+  <div class="coll-div">
+    {% if forloop.index == 3 %}
+      <div class="tag-dv">New arrival</div>
+    {% elsif forloop.index == 6 %}
+      <div class="tag-dv">Best Seller</div>
+    {% endif %}
+
+    <ul>
+      <!-- Wishlist Icon -->
+     <!-- <li>
+        <a href="#" class="wishlist-btn" data-product-handle="{{ product.handle }}">
+          <i class="bi bi-heart"></i>
+        </a>
+      </li>-->
+
+      <!-- Quick View Icon -->
+      <li>
+        <a href="{{ product.url }}">
+          <i class="bi bi-eye"></i>
+        </a>
+      </li>
+
+      <!-- Add to Cart Icon -->
+<li>
+<a href="#" class="add-to-cart-and-go" data-variant-id="{{ product.variants.first.id }}">
+  <i class="bi bi-cart"></i>
+</a>
+</li>
+  
+    </ul>
+
+    <div class="pro-img">
+      <a href="{{ product.url }}">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | image_url: width: 600 }}">
+        {% endif %}
+      </a>
+    </div>
+
+    <h4><a href="{{ product.url }}">{{ product.title }}</a></h4>
+    <p>{{ product.price | money }}</p>
+
+    <div class="star-rating">
+      {% for i in (1..4) %}
+        <i class="bi bi-star-fill"></i>
+      {% endfor %}
+      <span>12 rating</span>
+    </div>
+
+    <!-- Buy Now (direct to checkout with product) -->
+ 
+
+    <a href="/cart/{{ product.variants.first.id }}:1?checkout" class="buy-btn">Buy Now</a>
+  </div>
+</div>
+        {% endfor %}
+      {% else %}
+        <div class="col-md-12">
+          <p>No products found in selected collection.</p>
+        </div>
+      {% endif %}
+
+      <div class="col-md-12 text-center mt-4">
+        {% if collection %}
+          <a href="{{ collection.url }}" class="theme-btn">Explore Collections</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection List",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "selected_collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Explore Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection List"
+    }
+  ]
+}
+{% endschema %}

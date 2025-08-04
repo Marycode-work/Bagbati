@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-banner": {
+      "type": "page-banner",
+      "settings": {
+        "left_image": "shopify://shop_images/cmn-banner2_3x_a5ed7a01-963b-445a-911d-384a2810663a.png",
+        "page_title": "About Us",
+        "breadcrumb_text": "About",
+        "right_image": "shopify://shop_images/cmn-banner_3x_6209e1bd-5361-4115-8a92-0a1a6b47429c.png"
+      }
+    },
+    "product-listing": {
+      "type": "product-listing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page-banner",
+    "product-listing"
+  ]
+}
+ 

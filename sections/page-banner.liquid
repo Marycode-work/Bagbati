@@ -1,0 +1,65 @@
+<section class="cmn-bnr">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3">
+        {% if section.settings.left_image %}
+          <img src="{{ section.settings.left_image | image_url }}" alt="Left Banner Image">
+        {% endif %}
+      </div>
+
+      <div class="col-md-6">
+        <div class="cmn-mid">
+          <h2>{{ section.settings.page_title }}</h2>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">{{ section.settings.breadcrumb_text }}</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        {% if section.settings.right_image %}
+          <img src="{{ section.settings.right_image | image_url }}" alt="Right Banner Image">
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Common Banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page Title",
+      "default": "About Us"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_text",
+      "label": "Breadcrumb Text",
+      "default": "About"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Common Banner"
+    }
+  ]
+}
+{% endschema %}

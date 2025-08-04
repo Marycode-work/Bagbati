@@ -1,0 +1,166 @@
+<section class="contact-sec">
+  <div class="container">
+    <div class="row">
+      <!-- Contact Info -->
+      <div class="col-md-4">
+        <div class="contact-info">
+          <div class="title side-line">
+            <h3>{{ section.settings.info_heading }}</h3>
+          </div>
+          <ul>
+            {% if section.settings.address != blank %}
+              <li><i class="bi bi-geo-alt"></i> <span>{{ section.settings.address }}</span></li>
+            {% endif %}
+            {% if section.settings.email != blank %}
+              <li><i class="bi bi-envelope"></i> <span><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></span></li>
+            {% endif %}
+            {% if section.settings.phone != blank %}
+              <li><i class="bi bi-telephone"></i> <span><a href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a></span></li>
+            {% endif %}
+            {% if section.settings.hours != blank %}
+              <li><i class="bi bi-clock"></i> <span>{{ section.settings.hours }}</span></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-8">
+        <div class="contact-info">
+          <div class="title side-line">
+            <h3>{{ section.settings.form_heading }}</h3>
+          </div>
+
+         {% form 'contact' %}
+  {% if form.posted_successfully? %}
+    <div class="alert alert-success">Thanks for contacting us. We'll get back to you soon.</div>
+  {% elsif form.errors %}
+    <div class="alert alert-danger">
+      <ul>
+        {% for field in form.errors %}
+          <li>{{ form.errors.messages[field] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="form-dv">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>First Name <span>*</span></label>
+          <input type="text" name="contact[first_name]" class="form-control" required>
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Last Name <span>*</span></label>
+          <input type="text" name="contact[last_name]" class="form-control" required>
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Email <span>*</span></label>
+          <input type="email" name="contact[email]" class="form-control" required>
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label>Phone <span>*</span></label>
+          <input type="tel" name="contact[phone]" class="form-control" required pattern="[0-9]{10}">
+          <div class="field-error"></div>
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="form-group">
+          <label>Comment <span>*</span></label>
+          <textarea name="contact[body]" rows="4" class="form-control" required></textarea>
+          <div class="field-error"></div>
+        </div>
+        <button type="submit" class="theme-btn">Submit Now</button>
+      </div>
+    </div>
+  </div>
+{% endform %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .alert-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+
+  .alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+
+  .is-invalid {
+    border-color: red;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "info_heading",
+      "label": "Contact Info Heading",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "413 W 14th St Suite 219, New York, NY 10014"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "hello@bagbati.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+1 (702) 348-9291"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Working Hours",
+      "default": "Mon-Fri 10 am - 6 pm EST"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form Heading",
+      "default": "Get in touch"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form",
+      "category": "Contact"
+    }
+  ]
+}
+{% endschema %}
